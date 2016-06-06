@@ -1,24 +1,27 @@
 # Tables overview
 
-## [[areas|areas_table]] 
+## Input tables
+### [[areas|areas_table]] 
 Table contains all available input information about modeled extent. Usually that means some division of space (polygons). Each row contains geometry along with data or at least commonly used identifier.
 
-## [[locations|locations_table]]
+### [[locations|locations_table]]
 Table contains simplification of area as using areas would be unpractical. That usually means using points (centroid) geometry instead of polygons. With the same data as in areas table.
 
-## [[network|network_table]]
+### [[network|network_table]]
 Table contains network within modeled extent. Network might be necessery for distances computation or as a reference for transportation studies. 
 
-## [[distancess|distances_table]]
+### [[distancess|distances_table]]
 Table contains distances between locations or in particular between locations and each point in the network.
 
-## [[origins destinations|origins_destinations_tablel]]
+## Models specyfic tables
+
+### [[origins destinations|origins_destinations_tablel]]
 Table stores basic information on origins// of contact and destination// of contact. Data in this table must be suitable for contact distribution model// to process. 
 
-## [[rings|rings_table]]
+### [[rings|rings_table]]
 Table contains information about perception of destination in rings// for origins   
 
-## [[rings total|rings_total_table]]
+### [[rings total|rings_total_table]]
 Table contains total locations in ring destinations for origin. This table is mostly neccesary for intervening opportunities model
 
   
