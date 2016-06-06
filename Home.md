@@ -8,7 +8,5 @@ Table of contents:
 1. [[Basic terminology|Basic terminology]]
 2. [[Basic concepts|Basic concepts]]
 3. [[Tables overview|Tables overview]]
-4. Tools
-5. [[Dendryt tools|Dendryt tools]]
-6. [[Network operation tools|Network operation tools]]
-7. [[Help]]
+4. [[Tools overview|Tools overview]]
+5. [[Help]]
