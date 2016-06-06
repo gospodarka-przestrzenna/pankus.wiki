@@ -1,14 +1,17 @@
 # Tables overview
 
-## areas 
-Table contains all avilible input information about modeled extent. Usually that means some division of space (poligons). Each row contains geometry along with data   
+## [[areas|areas_table]] 
+Table contains all available input information about modeled extent. Usually that means some division of space (polygons). Each row contains geometry along with data or at least commonly used identifier.
 
-## network
+## [[locations|locations_table]]
+Table contains simplification of area as using areas would be unpractical. That usually means using points (centroid) geometry instead of polygons. Which the same data as in [[areas|#areas_table]].
+
+## [[network|network_table]]
 Table contains network within modeled extent 
 
-## distancess   
+## [[distancess|distances_table]]
+Table contains distances between locations     
 
-
-## [[ta|sources_destination_table]]
+## [[|sources_destination_table]]
 
 Table stores basic information on sources of contact and destination of contact
