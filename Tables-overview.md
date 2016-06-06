@@ -12,8 +12,13 @@ Table contains network within modeled extent. Network might be necessery for dis
 ## [[distancess|distances_table]]
 Table contains distances between locations or in particular between locations and each point in the network.
 
-## [[sources destinations|sources_destinations_table]]
-Table stores basic information on sources of contact and destination// of contact
+## [[origins destinations|origins_destinations_tablel]]
+Table stores basic information on origins// of contact and destination// of contact. Data in this table must be suitable for contact distribution model// to process. 
 
 ## [[rings|rings_table]]
-Table contains information about ring// infor
+Table contains information about perception of destination in rings// for origins   
+
+## [[rings total|rings_total_table]]
+Table contains total locations in ring destinations for origin. This table is mostly neccesary for intervening opportunities model
+
+  
