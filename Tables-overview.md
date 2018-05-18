@@ -38,8 +38,10 @@ Table contains information about perception of destination in rings// for origin
 Table contains total locations in ring destinations for origin. This table is mostly neccesary for intervening opportunities model
 
 ### [[motion exchange|motion exchange table]]
+Table contains data on results of motion exchange expressed as amounts of objects transported between pairs of points.
 
 ### [[motion exchange fraction|motion exchange fraction table]]
+Table contains data on results of motion exchange expressed as fractions of objects transported between pairs of points.
 
 
  [[Back|Home]]
