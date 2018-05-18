@@ -19,6 +19,9 @@ Table contains simplification of area as using areas would be unpractical. That 
 ### [[network|network_table]]
 Table contains network within modeled extent. Network might be necessery for distances computation or as a reference for transportation studies. 
 
+### [[connection|connection table]]
+Table contains connections between specified locations in the network. Connections are used to create distances between locations in the network.
+
 ### [[distance|distance table]]
 Table contains distances between locations or in particular between locations and each point in the network.
 Each distance is expressed as a set of connections.
