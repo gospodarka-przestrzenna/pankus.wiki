@@ -1,3 +1,5 @@
+[[Back|Tables overview]]
+
 Table *ring* contains data on id of pairs of source-destiantion points and number of ring which the second point from pair is placed in (in relation to the first point). 
 
 Table *ring* is created by *create_ring.sql* script and is written by the *insert_ring_uniform.sql* and *insert_ring_weighted.sql* scripts used in the intervening_opportunity python script by *build_uniform_rings* and *build_weighted_rings* functions. 
