@@ -1,3 +1,5 @@
+[[Back|Home]]
+
 # Tables overview
 
 ## Input tables
