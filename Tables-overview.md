@@ -37,4 +37,9 @@ Table contains information about perception of destination in rings// for origin
 ### [[rings total|rings total table]]
 Table contains total locations in ring destinations for origin. This table is mostly neccesary for intervening opportunities model
 
+### [[motion exchange|motion exchange table]]
+
+### [[motion exchange fraction|motion exchange fraction table]]
+
+
  [[Back|Home]]
