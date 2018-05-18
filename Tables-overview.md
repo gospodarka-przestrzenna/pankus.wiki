@@ -31,4 +31,4 @@ Table contains information about perception of destination in rings// for origin
 ### [[rings total|rings total table]]
 Table contains total locations in ring destinations for origin. This table is mostly neccesary for intervening opportunities model
 
-  
+ [[Back|Home]]
