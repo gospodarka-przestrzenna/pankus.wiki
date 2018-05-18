@@ -1,3 +1,5 @@
+[[Back|Tables overview]]
+
 *ring_total* table contains data on id of source-destination point, ring placement of this point, numbers of destinations in this ring and sum of destinations from all of the prior rings
 
 *ring_total* table is created by *create_ring_total.sql* script and written by the *insert_ring_total.sql* script. Both scripts are used by the *ring_total* function from the *intervening_opportunity* python script.
