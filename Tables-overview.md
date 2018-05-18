@@ -7,6 +7,18 @@
 ### [[model parameters|model parameters table]] 
 Table contains data on model parameters.
 
+###[[network geometry|network geometry table]]
+Table contains data on geometry of used network and its description.
+
+###[[network properties|network properties table]]
+Table contains data on properties of the network segments. *network_properties* table is used to specify connections in the network.
+
+###[[sd geometry|sd geometry table]]
+Table contains data on source-destination points related to the network described in the *sd_geometry* table. 
+
+###[[sd properties|sd properties table]]
+Table contains data on properties of source-destination points related to the network described in the *sd_geometry* table. *sd_properties* table is used to specify connections in the network.
+
 ### [[point|point table]] 
 Table contains data on points in the network
 
