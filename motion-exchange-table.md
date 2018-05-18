@@ -1,2 +1,9 @@
---'create_motion_exchange.sql' creates 'motion_exchange' and 'motion_exchange_fraction' tables, containing data on id of a motion exchange start and ed point and respectively amount of fraction of 'objects' transported from start point to the end point.
---'motion_exchange' and 'motion_excahnge_fraction' tables are written respectively by the 'insert_motion_exchange.sql' and 'insert_motion_excahnge_fraction.sql' scripts
+[[Back|Tables overview]]
+
+*motion_exchange* contains data on ids of a motion exchange start and end points and amount of 'objects' transported from start point to the end point.
+
+*motion_exchange* table is written by the 'insert_motion_exchange.sql' script which uses data calculated in the *motion_exchange* function from the *intervening_opportunity* python script
+
+| sd_start_id | sd_end_id | motion_exchange |
+|-------------|-----------|-----------------|
+|             |           |                 |
