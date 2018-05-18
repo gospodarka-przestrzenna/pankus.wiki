@@ -1,6 +1,10 @@
 # Tables overview
 
 ## Input tables
+
+### [[model parameters|model parameters table]] 
+Table contains data on model parameters.
+
 ### [[areas|areas_table]] 
 Table contains all available input information about modeled extent. Usually that means some division of space (polygons). Each row contains geometry along with data or at least commonly used identifier.
 
