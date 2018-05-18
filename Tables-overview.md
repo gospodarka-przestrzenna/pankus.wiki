@@ -12,7 +12,7 @@ Table contains network within modeled extent. Network might be necessery for dis
 
 ### [[distance|distance table]]
 Table contains distances between locations or in particular between locations and each point in the network.
-Distances are expressed as set of connections.
+Each distance is expressed as a set of connections.
 
 ## Models specific tables
 
