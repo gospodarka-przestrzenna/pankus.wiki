@@ -13,7 +13,7 @@ Table contains network within modeled extent. Network might be necessery for dis
 ### [[distances|distances_table]]
 Table contains distances between locations or in particular between locations and each point in the network.
 
-## Models specyfic tables
+## Models specific tables
 
 ### [[origins destinations|origins_destinations_tablel]]
 Table stores basic information on origins// of contact and destination// of contact. Data in this table must be suitable for contact distribution model// to process. 
