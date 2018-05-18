@@ -19,7 +19,7 @@ Each distance is expressed as a set of connections.
 ### [[origins destinations|origins_destinations_tablel]]
 Table stores basic information on origins// of contact and destination// of contact. Data in this table must be suitable for contact distribution model// to process. 
 
-### [[rings|rings_table]]
+### [[rings|rings]]
 Table contains information about perception of destination in rings// for origins   
 
 ### [[rings total|rings_total_table]]
