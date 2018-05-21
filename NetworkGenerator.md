@@ -26,10 +26,21 @@ normalization brings numbers of sources and destinations to a fractional forms, 
 	def _insert_points(self,points_with_data):
 ```
 
-function *_insert_points* prepares point data in the dictionary *points_with_data* to be inserted in the *sd_geometry* and *sd_properties* tables.
-The construction of *sd_properties* table allows later to add new parameters to specific points without creating new columns.
+function *_insert_points* prepares point data in the dictionary *points_with_data* to be inserted in the *sd_geometry* and *sd_properties* tables using *import_sd_geometry.sql* and *import_sd_properties.sql* SQL scripts
 
-### 4. set of functions allowing to generate networks with specified shapes: 
+```python
+	self.transaction('initial/import_sd_geometry',sd_geometry_to_insert)
+	self.transaction('initial/import_sd_properties',sd_data_to_insert)
+```
+
+The construction of *sd_properties* table allows to add later new parameters to specific points without creating new columns.
+
+### 4. set of functions allowing to generate networks with specified shapes
+
+Coresponding sources - destinations points are also created.
+Sources - destinations are set in a way their total sum is 1 for sources and destinations.
+Points for abstract network are generated in WSG84 coordinate system starting at point (0,0).
+On this level we use globe WSG84 as a Carthesian coordinates system.
 
 1. make_hexhorny_pattern_network, 
 2. make_trianglehex_pattern_network, 
