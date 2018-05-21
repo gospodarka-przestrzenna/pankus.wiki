@@ -3,3 +3,36 @@
 # NetworkGenerator Class
 
 ## Functions:
+
+### 1. _addel
+
+```python
+	def _addel(self,element,elementrel,net_geometry_to_insert,net_data_to_insert,value=1)
+```
+function *addel* adds new rows to tables *network_geometry* and *network_properties*,
+these new rows contain data on specified segments connecting points in the network
+
+### 2. _normalize
+
+```python
+	def _normalize(self,points_with_data)
+```
+
+normalization brings numbers of sources and destinations to a fractional forms, new sums of sources and destinations equal 1.
+
+### 3. _insert_points
+
+```python
+	def _insert_points(self,points_with_data):
+```
+
+function *_insert_points* prepares point data in the dictionary *points_with_data* to be inserted in the *sd_geometry* and *sd_properties* tables.
+The construction of *sd_properties* table allows later to add new parameters to specific points without creating new columns.
+
+### 4. set of functions allowing to generate networks with specified shapes: 
+
+1. make_hexhorny_pattern_network, 
+2. make_trianglehex_pattern_network, 
+3. make_hexdiagonal_pattern_network, 
+4. make_hex_pattern_network, 
+5. make_square_pattern_network
