@@ -10,4 +10,5 @@ Table of contents:
 2. [[Basic concepts|Basic concepts]]
 3. [[Tables overview|Tables overview]]
 4. [[Tools overview|Tools overview]]
-5. [[Help]]
+5. [[Code|Code]]
+6. [[Help|Help]]
