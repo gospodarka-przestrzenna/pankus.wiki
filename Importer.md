@@ -113,8 +113,9 @@ UPDATE point SET id=(oid-1);
 
 *point_from_sd* operates two SQL scripts - *create_point.sql* and *insert_point_from_sd.sql* - writing table *points* using source-destiantion points data extracted from GeoJSON format.
 
-*insert_point_from_sd.sql' selects coordinates and id of a source-destination point from 'sd_geometry' table and writes it in the 'point' table
+*insert_point_from_sd.sql* selects coordinates and id of a source-destination point from *sd_geometry* table and writes it in the *point* table
 
+```sql
 DELETE FROM point;
 INSERT INTO point (point,sd_id)
     SELECT
@@ -124,4 +125,5 @@ INSERT INTO point (point,sd_id)
         sd_geometry;
 
 UPDATE point SET id=(oid-1);
+```
 
