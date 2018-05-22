@@ -20,6 +20,16 @@ and S - sources vector.
 
 This function solves S=A\D. Output - new sources parameters - is stored in the *parameters* table.
 
+*update_sources* SQL script is used to save the results as new sources.
+
 ```python
 	self.transaction("analysis/update_sources",new_sources_value)
+```
+
+*update_sources.sql* updates *model_parameters* table with data exported from python script
+
+```sql
+UPDATE model_parameters
+SET sources=:sources
+WHERE sd_id=:sd_id
 ```
