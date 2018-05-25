@@ -43,7 +43,14 @@ Points for abstract network are generated in WSG84 coordinate system starting at
 On this level we use globe WSG84 as a Carthesian coordinates system.
 
 1. make_hexhorny_pattern_network, 
+
 2. make_trianglehex_pattern_network, 
+
 3. make_hexdiagonal_pattern_network, 
+
 4. make_hex_pattern_network, 
+
 5. make_square_pattern_network
+
+![square pattern network size 3](taurus.wiki/square3.png)
+![square pattern network size 5]()
