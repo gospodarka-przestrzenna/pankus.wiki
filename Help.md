@@ -4,7 +4,7 @@
 
 Help
 
-# Example on basic usage and initial steps
+## Example on basic usage and initial steps
 1. Firs download newest Taurus code at: https://github.com/mk45/taurus/archive/master.zip
 2. Find out where the file has been downloaded.
 3. Unpack files from `master.zip`. It should create `taurus-master` folder
@@ -14,6 +14,13 @@ Help
 7. The newest `taurus` library is installed
 8. Each time you want to update the installed library you have to repeat steps from 1 to 7.
 
+## Running Jupyter and setting up the first experiment
 
+1. Go to python console (anywhere where You have access to python command) Ex. Start > Anaconda > Anaconda prompt
+2. Type in `jupyter notebook`
+3. This opens up the new window in the default browser
+4. Create new notebook. Go to `New > Python3`
+5. The browser will open a new tab with an Untitled notebook
+6. you should rename Notebook to easily find it and manage it. Click `Untitled1` name
 
-
+## Writing first experiment
