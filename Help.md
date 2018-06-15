@@ -23,4 +23,13 @@ Help
 5. The browser will open a new tab with an Untitled notebook
 6. you should rename Notebook to easily find it and manage it. Click `Untitled1` name
 
+## Example data preparation
+You should prepare `sd.geojson` and `net.geojson` file.
+The `sd.geojson` file must contain point layer geometry with at least `sd_id`, `src` an `dst` fields.
+The `net.geojson` file must contain line layer geometry with at least `weight` field.
+
 ## Writing first experiment
+``` python
+from taurus import Taurus
+# this enables
+```
