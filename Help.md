@@ -25,11 +25,14 @@ Help
 
 ## Example data preparation
 You should prepare `sd.geojson` and `net.geojson` file.
-The `sd.geojson` file must contain point layer geometry with at least `sd_id`, `src` an `dst` fields.
-The `net.geojson` file must contain line layer geometry with at least `weight` field.
+- The `sd.geojson` file must contain point layer geometry with at least `sd_id`, `src` an `dst` fields.
+- The `net.geojson` file must contain line layer geometry with at least `weight` field.
 
 ## Writing first experiment
 ``` python
 from taurus import Taurus
-# this enables
+# this enables Taurus class; we can use Taurus class since now 
+T=Taurus()
+# the newly created T object represents our workspace and data management
+T.import_sd_geojson() 
 ```
