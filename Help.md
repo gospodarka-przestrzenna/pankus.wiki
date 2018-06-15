@@ -3,3 +3,17 @@
 # Help
 
 Help
+
+# Example on basic usage and initial steps
+1. Firs download newest Taurus code at: https://github.com/mk45/taurus/archive/master.zip
+2. Find out where the file has been downloaded.
+3. Unpack files from `master.zip`. It should create `taurus-master` folder
+4. Go to python console (anywhere where You have access to python command) Ex. Start > Anaconda > Anaconda prompt
+5. Enter directory `cd taurus-master` 
+6. Type `python setup.py install` and hit 'ENTER'. That tells `Python` to run `setup.py` with additional parameter `install`
+7. The newest `taurus` library is installed
+8. Each time you want to update the installed library you have to repeat steps from 1 to 7.
+
+
+
+
