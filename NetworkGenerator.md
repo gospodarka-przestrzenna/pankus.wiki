@@ -54,5 +54,5 @@ On this level we use globe WSG84 as a Carthesian coordinates system.
 
 ![plipplop](http://i1.memy.pl/big/d04427_136957621470.jpeg)
 
-![](https://ibb.co/iXDRVJ)
+![](https://preview.ibb.co/mUvJcy/ESCAPE_0_000000468_ACC_T.png)
 https://ibb.co/f379jd
