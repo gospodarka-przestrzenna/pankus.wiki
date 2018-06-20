@@ -53,3 +53,6 @@ On this level we use globe WSG84 as a Carthesian coordinates system.
 5. make_square_pattern_network
 
 ![plipplop](http://i1.memy.pl/big/d04427_136957621470.jpeg)
+
+![](https://ibb.co/iXDRVJ)
+https://ibb.co/f379jd
