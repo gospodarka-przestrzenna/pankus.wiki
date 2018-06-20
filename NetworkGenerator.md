@@ -51,6 +51,4 @@ On this level we use globe WSG84 as a Carthesian coordinates system.
 4. make_hex_pattern_network, 
 
 5. make_square_pattern_network
-
-![square pattern network size 3](taurus.wiki/square3.png)
-![square pattern network size 5]()
+![](https://prnt.sc/jx3eai)
