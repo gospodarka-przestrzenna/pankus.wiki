@@ -51,3 +51,5 @@ On this level we use globe WSG84 as a Carthesian coordinates system.
 4. make_hex_pattern_network, 
 
 5. make_square_pattern_network
+
+![plipplop](http://i1.memy.pl/big/d04427_136957621470.jpeg)
