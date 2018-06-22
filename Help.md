@@ -17,11 +17,12 @@ Help
 ## Running Jupyter and setting up the first experiment
 
 1. Go to python console (anywhere where You have access to python command) Ex. Start > Anaconda > Anaconda prompt
-2. Type in `jupyter notebook`
-3. This opens up the new window in the default browser
-4. Create new notebook. Go to `New > Python3`
-5. The browser will open a new tab with an Untitled notebook
-6. you should rename Notebook to easily find it and manage it. Click `Untitled1` name
+2. Go to directory (by using `cd` command) where Your workspace is.
+3. Type in `jupyter notebook`
+4. This opens up the new window in the default browser
+5. Create new notebook. Go to `New > Python3`
+6. The browser will open a new tab with an Untitled notebook
+7. you should rename Notebook to easily find it and manage it. Click `Untitled1` name
 
 ## Example data preparation
 You should prepare `sd.geojson` and `net.geojson` file.
