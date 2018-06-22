@@ -23,7 +23,7 @@ Help
 5. You will see your workspace directory layout. You can browse further to the desired location. You can create directories as well.
 6. Create new notebook. Go to `New > Python3`
 7. The browser will open a new tab with an Untitled notebook
-8. you should rename Notebook to easily find it and manage it. Click `Untitled1` name
+8. You should rename Notebook to easily find it and manage it. Click `Untitled1` name
 
 ## Example data preparation
 You should prepare `sd.geojson` and `net.geojson` file.
