@@ -29,6 +29,8 @@ def commit(self):
 
 ### 4. one
 
+*one* function executes sql script of choice updating it with given values, returning one record
+
 ```python
 def one(self,script_name,args={}):
         cursor=self.do(script_name,args)
