@@ -6,7 +6,7 @@ Page presents basic terminology and concept behind implemented features.
 
 ## activity
 
-Activity is a single pair of source and destination and its character
+Activity is a single pair of source and destination points and a character of their connection
 
 ## sources
 
