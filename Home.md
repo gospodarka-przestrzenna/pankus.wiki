@@ -6,9 +6,10 @@ Basic aim of the project is to create set of tools to transform data in standard
 
 Table of contents:
 
-1. [[Basic terminology|Basic terminology]]
-2. [[Basic concepts|Basic concepts]]
-3. [[Tables overview|Tables overview]]
-4. [[Tools overview|Tools overview]]
-5. [[Code|Code]]
-6. [[Help|Help]]
+1. [[Tutorial|Help]]
+2. [[Basic terminology|Basic terminology]]
+3. [[Basic concepts|Basic concepts]]
+4. [[Tables overview|Tables overview]]
+5. [[Tools overview|Tools overview]]
+6. [[Code|Code]]
+7. [[Help|Help]]
