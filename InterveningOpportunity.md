@@ -290,7 +290,7 @@ INSERT INTO sd_properties
 def motion_exchange(self)
 ```
 
-*motion_excahnge* function calculates numbers of transported "objects". Results are written in the *motion_exchange* table, describing accurate quantity of transported "objects" and *motion_exchange_fraction* table, describing the same amounts in a form of fractions using SQL scripts: *create_motion_exchange.sql*, *insert_motion_exchange* and *insert_motion_exchange_fracton.sql*. Due to the model nature especially importatnt are fraction of "objects" which found destination in a chosen ring and fraction of "objects" which found destinations in the previous rings. *motion_exchange* function uses data stored in tables *ring*, *ring_total* and *model_parameters*.
+*motion_excahnge* function calculates numbers of transported "objects". Results are written in the *motion_exchange* table, describing accurate quantity of transported "objects" and *motion_exchange_fraction* table, describing the same amounts in a form of fractions, using SQL scripts: *create_motion_exchange.sql*, *insert_motion_exchange* and *insert_motion_exchange_fracton.sql*. Due to the model nature especially importatnt are fraction of "objects" which found destination in a chosen ring and fraction of "objects" which found destinations in the previous rings. *motion_exchange* function uses data stored in tables *ring*, *ring_total* and *model_parameters*.
 
 ```python
 self.do('intopp/create_motion_exchange')

@@ -34,9 +34,9 @@ Route Class creates connections and distances betweeen points using network geom
 
 
 
-### [[MST|MST]]
+### MST
 
-
+MST Class is responsible for creating minimum spanning tree based on the analysed network
 
 ### [[InterveningOpportunity|InterveningOpportunity]]
 
@@ -48,4 +48,6 @@ SQLiteDatabase Class contains set of functions allowing user to easily operate o
 
 ### [[TaurusLeaf|TaurusLeaf]]
 
+### utils
+Utils Class contains set of functions introducing progressbar functionality to the pankus environment 
 
