@@ -6,7 +6,7 @@
 
 ### 1. get_sql_from_file
 
-get_sql_from_file function creates sql files based on python script
+*get_sql_from_file* function creates sql files based on python script
 
 ```python
     def get_sql_from_file(self,script_name):
@@ -49,7 +49,7 @@ def transaction(self,script_name,data):
 
 ### 6. do
 
-do function executes sql script of choice, updating it with using given values and arguments
+*do* function executes sql script of choice, updating it with using given values and arguments
 
 ```python
 def do(self,script_name,args={}):
