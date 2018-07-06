@@ -2,6 +2,10 @@
 
 # SQLiteDatabase
 
+## Parameters:
+
+* database name - default *'taurus.db'*
+
 ## Functions:
 
 ### 1. get_sql_from_file
