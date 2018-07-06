@@ -4,7 +4,7 @@
 
 Page presents basic terminology and concept behind implemented features.
 
-## interaction
+## interaction (spatial interaction)
 
 Interaction is a single pair of source and destination points and a character of their connection
 
