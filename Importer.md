@@ -2,6 +2,12 @@
 
 # Importer
 
+## Parameters:
+
+* network filename - default 'net.geojson'
+* sd filename - default 'sd.geojson'
+* sd id name - default 'sd_id'
+
 ## Functions:
 
 ### 1. import_network_geojson
