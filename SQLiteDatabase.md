@@ -4,7 +4,7 @@
 
 ## Parameters:
 
-* database name - default *'taurus.db'*
+* `database name` - default *'taurus.db'*
 
 ## Functions:
 
