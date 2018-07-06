@@ -4,9 +4,9 @@
 
 ## Parameters:
 
-* network filename - default *'net.geojson'*
-* od filename - default *'od.geojson'*
-* od id name - default *'od_id'*
+* `network filename` - default *'net.geojson'*
+* `od filename` - default *'od.geojson'*
+* `od id name` - default *'od_id'*
 
 ## Functions:
 
