@@ -41,7 +41,7 @@ Results are written in the *connection* table
 	def distance(self):
 ```
 
-*distance* function creates distances meant as routes between pairs of source-destination points built from available connections.
+*distance* function creates distances meant as routes between pairs of origin-destination points built from available connections.
 Distances are expressed as a set od following data: *start_id*, *end_id*, *weight*, *successor_id* and *predecessor_id*.
 Successor id and predecessor id  data allows to tie together distances which are parts of other distances.
 

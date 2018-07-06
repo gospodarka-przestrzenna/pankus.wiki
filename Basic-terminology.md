@@ -6,11 +6,11 @@ Page presents basic terminology and concept behind implemented features.
 
 ## Interaction (spatial interaction)
 
-Interaction is a single pair of source and destination points and a character of their connection
+Interaction is a single pair of origin and destination points and a character of their connection
 
-## Sources
+## Origins
 
-Sources are areas expressed in the taurus model as points where objects in motion exchange start from
+Origins are areas expressed in the taurus model as points where objects in motion exchange start from
 
 ## Destinations
 

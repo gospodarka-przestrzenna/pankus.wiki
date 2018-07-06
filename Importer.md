@@ -5,8 +5,8 @@
 ## Parameters:
 
 * network filename - default *'net.geojson'*
-* sd filename - default *'sd.geojson'*
-* sd id name - default *'sd_id'*
+* od filename - default *'od.geojson'*
+* od id name - default *'od_id'*
 
 ## Functions:
 
@@ -40,95 +40,95 @@ INSERT INTO network_properties VALUES (
 )
 ```
  
-### 2. import_sd_geojson
+### 2. import_od_geojson
 
 ```python
-	import_sd_geojson(self):
+	import_od_geojson(self):
 ```
 
-*import_sd_geojson* function is responsible for transfering source-destination points data written in GeoJSON format into the taurus model.
-*import_sd_geojson* writes dictionaries *geometry_to_insert* and *data_to_insert* with network data then writes tables *sd_geometry* and *sd_properties* with dictionaries content using *import_sd_geometry* and *import_sd_properties* SQL scripts
+*import_od_geojson* function is responsible for transfering origin-destination points data written in GeoJSON format into the taurus model.
+*import_od_geojson* writes dictionaries *geometry_to_insert* and *data_to_insert* with network data then writes tables *od_geometry* and *od_properties* with dictionaries content using *import_od_geometry* and *import_od_properties* SQL scripts
 
-import_sd_geometry.sql:
+import_od_geometry.sql:
 
 ```sql
-INSERT INTO sd_geometry VALUES (
-    :sd_id,
+INSERT INTO od_geometry VALUES (
+    :od_id,
     :point
 )
 ```
 
-import_sd.sql:
+import_od.sql:
 
 ```sql
-INSERT INTO sd_properties VALUES (
-    :sd_id,
+INSERT INTO od_properties VALUES (
+    :od_id,
     :name,
     :value
 )
 ```
 
-### 3. point_from_network_sd
+### 3. point_from_network_od
 
 ```python
-	point_from_network_sd(self)
+	point_from_network_od(self)
 ```
 
 *point_from_network* operates two SQL scripts - *create_point.sql* and *insert_point.sql* - writing table *points* using points data extracted from GeoJSON format.
 
-*create_point.sql* creates *point* table, containing data on point coordinates, its id and eventually its sd id if the point is a source-destination point
+*create_point.sql* creates *point* table, containing data on point coordinates, its id and eventually its od id if the point is a origin-destination point
 
 ```sql
 DROP TABLE IF EXISTS point;
 CREATE TABLE point (
     point TEXT,
     id INTEGER PRIMARY KEY,
-    sd_id INTEGER
+    od_id INTEGER
 );
 CREATE INDEX IF NOT EXISTS point_id_idx ON point (id);
-CREATE INDEX IF NOT EXISTS point_sd_id_idx ON point (sd_id);
+CREATE INDEX IF NOT EXISTS point_od_id_idx ON point (od_id);
 ```
 
-*insert_point.sql* writes table *point*, *network_geometry* and *sd_geometry* tables are used
+*insert_point.sql* writes table *point*, *network_geometry* and *od_geometry* tables are used
 
 ```sql
 DELETE FROM point;
-INSERT INTO point (point,sd_id)
+INSERT INTO point (point,od_id)
     SELECT
         network_geometry.start AS point,
-        sd_geometry.sd_id AS sd_id
+        od_geometry.od_id AS od_id
     FROM
         network_geometry LEFT OUTER JOIN
-        sd_geometry ON network_geometry.start=sd_geometry.point
+        od_geometry ON network_geometry.start=od_geometry.point
     UNION
     SELECT
         network_geometry.end AS point,
-        sd_geometry.sd_id AS sd_id
+        od_geometry.od_id AS od_id
     FROM
         network_geometry LEFT OUTER JOIN
-        sd_geometry ON network_geometry.end=sd_geometry.point;
+        od_geometry ON network_geometry.end=od_geometry.point;
 
 UPDATE point SET id=(oid-1);
 ```
 
-### 4. point_from_sd
+### 4. point_from_od
 
 ```python
-	point_from_sd(self)
+	point_from_od(self)
 ```
 
-*point_from_sd* operates two SQL scripts - *create_point.sql* and *insert_point_from_sd.sql* - writing table *points* using source-destiantion points data extracted from GeoJSON format.
+*point_from_od* operates two SQL scripts - *create_point.sql* and *insert_point_from_od.sql* - writing table *points* using origin-destiantion points data extracted from GeoJSON format.
 
-*insert_point_from_sd.sql* selects coordinates and id of a source-destination point from *sd_geometry* table and writes it in the *point* table
+*insert_point_from_od.sql* selects coordinates and id of a origin-destination point from *od_geometry* table and writes it in the *point* table
 
 ```sql
 DELETE FROM point;
-INSERT INTO point (point,sd_id)
+INSERT INTO point (point,od_id)
     SELECT
-        sd_geometry.point AS point,
-        sd_geometry.sd_id AS sd_id
+        od_geometry.point AS point,
+        od_geometry.od_id AS od_id
     FROM
-        sd_geometry;
+        od_geometry;
 
 UPDATE point SET id=(oid-1);
 ```
@@ -143,22 +143,22 @@ def check_geometry(self):
        		print("No geometry problems")
 ```
 
-*check_geometry* lists source-destinations in the network without coresponding network terminators, meaning they are not specified in *network_geometry* table either as start or end points. *check_geometry* uses *check_geometry.sql* SQL script where tables *sd_geometry* and *network_geometry* are joined and filtered leaving data on source-destination points without corrsponding start and end values in the *network_geometry* table.
+*check_geometry* lists origin-destination points in the network without coresponding network terminators, meaning they are not specified in *network_geometry* table either as start or end points. *check_geometry* uses *check_geometry.sql* SQL script where tables *od_geometry* and *network_geometry* are joined and filtered leaving data on origin-destination points without corrsponding start and end values in the *network_geometry* table.
 
 ```sql
 SELECT
-  sd_geometry.point
+  od_geometry.point
 FROM
-  sd_geometry LEFT OUTER JOIN
-  network_geometry ON network_geometry.start=sd_geometry.point
+  od_geometry LEFT OUTER JOIN
+  network_geometry ON network_geometry.start=od_geometry.point
 WHERE
   network_geometry.start IS NULL
 INTERSECT
 SELECT
-  sd_geometry.point
+  od_geometry.point
 FROM
-  sd_geometry LEFT OUTER JOIN
-  network_geometry ON network_geometry.end=sd_geometry.point
+  od_geometry LEFT OUTER JOIN
+  network_geometry ON network_geometry.end=od_geometry.point
 WHERE
   network_geometry.end IS NULL
 ```
@@ -167,11 +167,11 @@ WHERE
 ```python
 def fix_geometry(self,range):
         self.do('initial/fix_geometry',{'range':range})
-        self.point_from_network_sd()
+        self.point_from_network_od()
         self.check_geometry()
 ```
 
-*fix_geometry* binds points into groups of points each with a representative point. *fix_geometry* operates *fix_geometry.sql* SQL script which creates *cooridinated_point* and *point_group* tables and temporary *point_groupper* table using *point*, *network_geometry* and *sd_geometry* tables. 
+*fix_geometry* binds points into groups of points each with a representative point. *fix_geometry* operates *fix_geometry.sql* SQL script which creates *cooridinated_point* and *point_group* tables and temporary *point_groupper* table using *point*, *network_geometry* and *od_geometry* tables. 
 
 while *coordinated_point* and *point_groupper* tables serve as helper constructions, main focus is on *point_group* table which contains data on point representative of each point. *point_groupper* selects pairs of points from *coordinated_point* table and itself, selects which of these points are representatives of other points and writes results in the *point_group* table.
 
@@ -203,5 +203,5 @@ GROUP BY
   point;
 ```
 
-*sd_geometry*, *network_geometry* and *network_properties* tables are updated with data from *point_group* table. 
+*od_geometry*, *network_geometry* and *network_properties* tables are updated with data from *point_group* table. 
 

@@ -18,7 +18,7 @@ these new rows contain data on specified segments connecting points in the netwo
 	def _normalize(self,points_with_data)
 ```
 
-normalization brings numbers of sources and destinations to a fractional forms, new sums of sources and destinations equal 1.
+normalization brings numbers of origins and destinations to a fractional forms, new sums of origins and destinations equal 1.
 
 ### 3. _insert_points
 
@@ -26,19 +26,19 @@ normalization brings numbers of sources and destinations to a fractional forms, 
 	def _insert_points(self,points_with_data):
 ```
 
-function *_insert_points* prepares point data in the dictionary *points_with_data* to be inserted in the *sd_geometry* and *sd_properties* tables using *import_sd_geometry.sql* and *import_sd_properties.sql* SQL scripts
+function *_insert_points* prepares point data in the dictionary *points_with_data* to be inserted in the *od_geometry* and *od_properties* tables using *import_od_geometry.sql* and *import_od_properties.sql* SQL scripts
 
 ```python
-	self.transaction('initial/import_sd_geometry',sd_geometry_to_insert)
-	self.transaction('initial/import_sd_properties',sd_data_to_insert)
+	self.transaction('initial/import_od_geometry',od_geometry_to_insert)
+	self.transaction('initial/import_od_properties',od_data_to_insert)
 ```
 
-The construction of *sd_properties* table allows to add later new parameters to specific points without creating new columns.
+The construction of *od_properties* table allows to add later new parameters to specific points without creating new columns.
 
 ### 4. set of functions allowing to generate networks with specified shapes
 
-Coresponding sources - destinations points are also created.
-Sources - destinations are set in a way their total sum is 1 for sources and destinations.
+Coresponding origins - destinations points are also created.
+origins - destinations are set in a way their total sum is 1 for origins and destinations.
 Points for abstract network are generated in WSG84 coordinate system starting at point (0,0).
 On this level we use globe WSG84 as a Carthesian coordinates system.
 

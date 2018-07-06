@@ -4,7 +4,7 @@
 
 ## Parameters:
 
-* sources name - default *'sources'*
+* origins name - default *'origins'*
 * destinations name - default *'destinations'*
 * selectivity name - default *'selectivity'*
 * convolution start name - default *'conv_a'*
@@ -41,7 +41,7 @@ Sum of all destinations from table *model_parameters* is selected, then used to 
 Before being written in the table value of selectivity is multiplied by 1 000 000 to include its fractional part with high accuracy.When selectivity value is used in calculations it is divided by the same number.
 
 ```python
-self.do('intopp/update_sd_selectivity',{'selectivity':selectivity*1000000})
+self.do('intopp/update_od_selectivity',{'selectivity':selectivity*1000000})
 ```
 
 ### 4. build_uniform_rings
@@ -50,17 +50,17 @@ self.do('intopp/update_sd_selectivity',{'selectivity':selectivity*1000000})
 def build_uniform_rings(self,no_of_rings)
 ```
 
-*build_uniform_rings* builds specified in the *no_of_rings* parameter number of rings which are written in the table *ring* describing ring placement of a source-destination point in the correlation to the second source-destination point.
+*build_uniform_rings* builds specified in the *no_of_rings* parameter number of rings which are written in the table *ring* describing ring placement of a origin-destination point in the correlation to the second origin-destination point.
 Function selects maximum value of distance from table distance then uses it to calculate a factor essential in rings creation.
 During calculations maximum distance is multiplied by 1.0001 in order to move slightly the border of last ring so the furthest point in the network is included.
 Table *ring* is filled using SQL script *insert_ring_uniform*
-*insert_ring_uniform.sql* writes *ring* table using *point* and *distance* tables. *insert_ring_uniform.sql* script selects pairs of source-destinations points from *point* table and matches them with corresponding ring, expressed as value of weight of distance between points multiplied by a factor calculated in the *buid_uniform_rings* fuction
+*insert_ring_uniform.sql* writes *ring* table using *point* and *distance* tables. *insert_ring_uniform.sql* script selects pairs of origin-destinations points from *point* table and matches them with corresponding ring, expressed as value of weight of distance between points multiplied by a factor calculated in the *buid_uniform_rings* fuction
 
 ```sql
 INSERT INTO ring
 SELECT DISTINCT
-    p1.sd_id,
-    p2.sd_id,
+    p1.od_id,
+    p2.od_id,
     (SELECT
         cast(weight*(:factor) as int)
     FROM
@@ -73,8 +73,8 @@ FROM
     point as p1,
     point as p2
 WHERE
-    p1.sd_id NOT NULL AND
-    p2.sd_id NOT NULL;
+    p1.od_id NOT NULL AND
+    p2.od_id NOT NULL;
 ```
 
 ### 5. build_weighted_rings
@@ -83,16 +83,16 @@ WHERE
 def build_weighted_rings(self,weight)
 ```
 
-*build_weighted_rings* builds rings based on specified weight which are written in the table *ring* describing ring placement of a source-destination point in the correlation to the second source-destination point.
+*build_weighted_rings* builds rings based on specified weight which are written in the table *ring* describing ring placement of a origin-destination point in the correlation to the second origin-destination point.
 Function selects given weight as a factor essential in rings creation.
 Table *ring* is filled using SQL script *insert_ring_uniform*
-*insert_ring_weighted.sql* writes *ring* table using *point* and *distance* tables. *insert_ring_weighted.sql* script selects pairs of source-destinations points from *point* table and matches them with corresponding ring, expressed as value of weight of distance between points divided by a factor calculated in the *buid_weighted_rings* fuction
+*insert_ring_weighted.sql* writes *ring* table using *point* and *distance* tables. *insert_ring_weighted.sql* script selects pairs of origin-destinations points from *point* table and matches them with corresponding ring, expressed as value of weight of distance between points divided by a factor calculated in the *buid_weighted_rings* fuction
 
 ```sql
 INSERT INTO ring
 SELECT DISTINCT
-    p1.sd_id,
-    p2.sd_id,
+    p1.od_id,
+    p2.od_id,
     (SELECT
         cast(weight/(:factor) as int)
     FROM
@@ -105,8 +105,8 @@ FROM
     point as p1,
     point as p2
 WHERE
-    p1.sd_id NOT NULL AND
-    p2.sd_id NOT NULL;
+    p1.od_id NOT NULL AND
+    p2.od_id NOT NULL;
 ```
 
 ### 6. ring_total
@@ -116,12 +116,12 @@ def ring_total(self)
 ```
 *ring_total* creates table *ring_total* containing data on number of destinations located in specified ring and sum of all the destinations from rings prior to the described ring.
 Table is filled by SQL script *insert_ring_total.sql*.
-*insert_ring_total.sql* writes *ring_total* table using *ring* and *model_parameters* tables, selecting from them id of a source-destination point, number of ring which the point is placed in, number of destinations in this ring and sum of destination from prior rings
+*insert_ring_total.sql* writes *ring_total* table using *ring* and *model_parameters* tables, selecting from them id of a origin-destination point, number of ring which the point is placed in, number of destinations in this ring and sum of destination from prior rings
 
 ```sql
 INSERT INTO ring_total
 SELECT
-    r.sd_start_id,
+    r.od_start_id,
     r.ring,
     sum(destinations),
     (SELECT
@@ -131,19 +131,19 @@ SELECT
         END
     FROM
         ring,
-        model_parameters as sdq
+        model_parameters as odq
     WHERE
-        sd_start_id=r.sd_start_id AND
-        sd_end_id=sdq.sd_id AND
+        od_start_id=r.od_start_id AND
+        od_end_id=odq.od_id AND
         ring < r.ring)
 
 FROM
     ring as r,
     model_parameters
 WHERE
-    sd_end_id=sd_id
+    od_end_id=od_id
 GROUP BY
-    r.sd_start_id,
+    r.od_start_id,
     r.ring;
 ```
 
@@ -160,18 +160,18 @@ normalization of motion exchange. All the "objects" left in te network are set t
 ``sql
 DROP TABLE IF EXISTS temp_motion_exchange_fraction_total;
 CREATE TABLE temp_motion_exchange_fraction_total (
-    sd_start_id INTEGER,
+    od_start_id INTEGER,
     total FLOAT
 );
 
 INSERT INTO  temp_motion_exchange_fraction_total
 SELECT
-    sd_start_id,
+    od_start_id,
     sum(fraction)
 FROM
     motion_exchange_fraction
 GROUP BY
-    sd_start_id;
+    od_start_id;
 
 
 UPDATE motion_exchange_fraction
@@ -181,7 +181,7 @@ SET fraction=(
     FROM
         temp_motion_exchange_fraction_total as tmeft
     WHERE
-        tmeft.sd_start_id=motion_exchange_fraction.sd_start_id
+        tmeft.od_start_id=motion_exchange_fraction.od_start_id
     LIMIT 1
     );
 
@@ -192,7 +192,7 @@ SET motion_exchange=(
     FROM
         temp_motion_exchange_fraction_total as tmeft
     WHERE
-        tmeft.sd_start_id=motion_exchange.sd_start_id
+        tmeft.od_start_id=motion_exchange.od_start_id
     LIMIT 1
     );
 ```
@@ -210,8 +210,8 @@ def destination_shift(self):
 UPDATE model_parameters
 SET
     destinations=(
-        (SELECT sum(motion_exchange) FROM motion_exchange WHERE sd_end_id=model_parameters.sd_id)*
-        (SELECT sum(destinations) FROM model_parameters)/(SELECT sum(sources) FROM model_parameters)
+        (SELECT sum(motion_exchange) FROM motion_exchange WHERE od_end_id=model_parameters.od_id)*
+        (SELECT sum(destinations) FROM model_parameters)/(SELECT sum(origins) FROM model_parameters)
     )
 ```
 
@@ -222,36 +222,36 @@ def general_shift(self):
         self.do('intopp/general_shift')
 ```
 
-*general_shift* function updates values of *destinations* and *sources* parameters in the *model_parameters* table according to motion exchange results. *general_shift* operates *general_shift.sql* SQL script.
+*general_shift* function updates values of *destinations* and *origins* parameters in the *model_parameters* table according to motion exchange results. *general_shift* operates *general_shift.sql* SQL script.
 
 ```sql
 UPDATE model_parameters
 SET
     destinations=(
-        (SELECT sum(motion_exchange) FROM motion_exchange WHERE sd_end_id=model_parameters.sd_id)*
-        (SELECT sum(destinations) FROM model_parameters)/(SELECT sum(sources) FROM model_parameters)
+        (SELECT sum(motion_exchange) FROM motion_exchange WHERE od_end_id=model_parameters.od_id)*
+        (SELECT sum(destinations) FROM model_parameters)/(SELECT sum(origins) FROM model_parameters)
     ),
-    sources=(SELECT sum(motion_exchange) FROM motion_exchange WHERE sd_end_id=model_parameters.sd_id)
+    origins=(SELECT sum(motion_exchange) FROM motion_exchange WHERE od_end_id=model_parameters.od_id)
 ``
 
-### 10. sources_shift
+### 10. origins_shift
 
 ```python
-def sources_shift(self):
-        self.do('intopp/sources_shift')
+def origins_shift(self):
+        self.do('intopp/origins_shift')
 ```
-*sources_shift* function updates values of *sources* parameter in the *model_parameters* table according to motion exchange results. *sources_shift* operates *sources_shift.sql* SQL script.
+*origins_shift* function updates values of *origins* parameter in the *model_parameters* table according to motion exchange results. *origins_shift* operates *origins_shift.sql* SQL script.
 
 ```sql
 UPDATE model_parameters
 SET
-    sources=(
+    origins=(
     SELECT
         sum(motion_exchange)
     FROM
         motion_exchange
     WHERE
-        sd_end_id=model_parameters.sd_id)
+        od_end_id=model_parameters.od_id)
 ```
 
 ### 11. save_intopp_parameters
@@ -259,34 +259,34 @@ SET
 ```python
 def save_intopp_parameters(self,suffix):
         self.do('intopp/save_parameters',{
-            'sources_new_name':'sources'+suffix,
+            'origins_new_name':'origins'+suffix,
             'destinations_new_name':'destinations'+suffix,
             'selectivity_new_name':'selectivity'+suffix,
         })
 ```
 
-*save_model_parameters* inserts new parameters into *sd_properties* table using *save_parameters.sql* SQL script. *save_parameters.sql* writes *sd_properties* table with data from *model_parameters* table.
+*save_model_parameters* inserts new parameters into *od_properties* table using *save_parameters.sql* SQL script. *save_parameters.sql* writes *od_properties* table with data from *model_parameters* table.
 
 ```sql
-INSERT INTO sd_properties
+INSERT INTO od_properties
     SELECT
-        sd_id,
-        :sources_new_name,
-        sources
+        od_id,
+        :origins_new_name,
+        origins
     FROM
         model_parameters;
 
-INSERT INTO sd_properties
+INSERT INTO od_properties
     SELECT
-        sd_id,
+        od_id,
         :destinations_new_name,
         destinations
     FROM
         model_parameters;
 
-INSERT INTO sd_properties
+INSERT INTO od_properties
     SELECT
-        sd_id,
+        od_id,
         :selectivity_new_name,
         selectivity
     FROM

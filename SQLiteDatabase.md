@@ -14,7 +14,7 @@
 
 ```python
     def get_sql_from_file(self,script_name):
-        return pkg_resources.resource_stream(__name__,'SQL/'+script_name+'.sql').read().decode('ascii')
+        return pkg_reorigins.reorigin_stream(__name__,'SQL/'+script_name+'.sql').read().decode('ascii')
 ```
 
 ### 2. build_sql

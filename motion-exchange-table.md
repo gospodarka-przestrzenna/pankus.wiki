@@ -4,6 +4,6 @@
 
 *motion_exchange* table is written by the 'insert_motion_exchange.sql' script which uses data calculated in the *motion_exchange* function from the *intervening_opportunity* python script
 
-| sd_start_id | sd_end_id | motion_exchange |
+| od_start_id | od_end_id | motion_exchange |
 |-------------|-----------|-----------------|
 |             |           |                 |

@@ -50,7 +50,7 @@ CLASSES
      |  Methods inherited from taurus.route.Route:
      |  
      |  distance(self)
-     |      "distance" function creates distances meant as routes between pairs of source-destination points built from available connections.
+     |      "distance" function creates distances meant as routes between pairs of origin-destination points built from available connections.
      |      Distances are expressed as a set od following data: start_id, end_id, weight, successor id and predecessor id.
      |      Successor id and predecessor id  data allows to tie together distances which are parts of other distances.
      |      Distance data is written in the script using "import_distances" SQL script
@@ -85,7 +85,7 @@ CLASSES
      |  
      |  convolution_cdf(self, destinations, selectivity, conv_a, conv_b)
      |  
-     |  convolution_mix(self, sources, selectivity, conv_a, conv_b, alpha)
+     |  convolution_mix(self, origins, selectivity, conv_a, conv_b, alpha)
      |  
      |  create_escape_fraction_selectivity(self, efs)
      |      creating selectivity, a parameter describing probability of object choosing a point as a destination,
@@ -126,7 +126,7 @@ CLASSES
      |  
      |  save_model_parameters(self, parameter, saved_name)
      |  
-     |  sources_shift(self)
+     |  origins_shift(self)
      |  
      |  ----------------------------------------------------------------------
      |  Methods inherited from taurus.mst.MST:
@@ -141,15 +141,15 @@ CLASSES
      |  
      |  save_bmst_parameters_to_network(self, suffix='supernode', level='Level')
      |  
-     |  save_bmst_parameters_to_sd_properties(self, suffix='supernode')
+     |  save_bmst_parameters_to_od_properties(self, suffix='supernode')
      |  
      |  ----------------------------------------------------------------------
      |  Methods inherited from taurus.network_generators.NetworkGenerator:
      |  
      |  make_hex_pattern_network(self, size, delta=0.0001)
      |      Creates hexagonal pattern network. HEXAGONS binded together by edge (like square pattern but with hexagons)
-     |      Creates also corresponding sources - destinations points.
-     |      Sources - destinations are set in way their total sum is 1 for sources and destinations.
+     |      Creates also corresponding origins - destinations points.
+     |      origins - destinations are set in way their total sum is 1 for origins and destinations.
      |      Points for abstract network are generated in WSG84 coordinate system starting at point (0,0).
      |      On this level we use globe WSG84 as a Carthesian coordinates system.
      |      Don't use it for
@@ -164,8 +164,8 @@ CLASSES
      |  
      |  make_square_pattern_network(self, size, delta=0.0001)
      |      Creates square pattern network.
-     |      Coresponding sources - destinations points are also created.
-     |      Sources - destinations are set in way their total sum is 1 for sources and destinations.
+     |      Coresponding origins - destinations points are also created.
+     |      origins - destinations are set in way their total sum is 1 for origins and destinations.
      |      Points for abstract network are generated in WSG84 coordinate system starting at point (0,0).
      |      On this level we use globe WSG84 as a Carthesian coordinates system.
      |      Don't use it for
@@ -185,17 +185,17 @@ CLASSES
      |  
      |  import_network_geojson(self, make_two_side=False)
      |  
-     |  import_sd_geojson(self)
+     |  import_od_geojson(self)
      |  
-     |  point_from_network_sd(self)
+     |  point_from_network_od(self)
      |  
-     |  point_from_sd(self)
+     |  point_from_od(self)
      |  
      |  ----------------------------------------------------------------------
      |  Methods inherited from taurus.analysis.Analysis:
      |  
-     |  solve_for_sources(self)
-     |      Let A*S=D where D - destination satisfied vector A - motion exchange matrix and S - sources vector.
+     |  solve_for_origins(self)
+     |      Let A*S=D where D - destination satisfied vector A - motion exchange matrix and S - origins vector.
      |      This function solves S=A\D.
      |      
      |      Stores output in parameters table.
