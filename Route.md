@@ -2,6 +2,11 @@
 
 # Route Class
 
+## Parameters:
+
+* weight name - default *'weight'*
+* throughput name - default *'throughput'*
+
 ## Fuctions:
 
 ### 1. generate_connections
