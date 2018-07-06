@@ -5,7 +5,7 @@
 Help
 
 ## Example on basic usage and initial steps
-1. First download newest Taurus code at: https://github.com/mk45/pankus/archive/master.zip
+1. First download newest pankus code at: https://github.com/mk45/pankus/archive/master.zip
 2. Find out where the file has been downloaded.
 3. Unpack files from `master.zip`. It should create `pankus-master` folder
 4. Go to python console (anywhere where You have access to python command) Ex. Start > Anaconda > Anaconda prompt
