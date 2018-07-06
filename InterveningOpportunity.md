@@ -2,6 +2,15 @@
 
 # InterveningOpportunity
 
+## Parameters:
+
+* sources name - default 'sources'
+* destinations name - default 'destinations'
+* selectivity name - default 'selectivity'
+* convolution start name - default 'conv_a'
+* convolution size name - default 'conv_b'
+* convolution intensity name - default 'conv_alpha' 
+
 ## Functions:
 
 ### 1. __init__
