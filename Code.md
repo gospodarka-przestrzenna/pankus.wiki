@@ -5,8 +5,8 @@
 ## Requirements
 
 1. Python3 environment and interpreteur
-2. numpy package
-3. progressbar2 package
+2. `numpy` package
+3. `progressbar2` package
 
 ## Classes:
 

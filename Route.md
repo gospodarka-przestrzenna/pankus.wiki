@@ -4,8 +4,8 @@
 
 ## Parameters:
 
-* weight name - default *'weight'*
-* throughput name - default *'throughput'*
+* `weight name` - default *'weight'*
+* `throughput name` - default *'throughput'*
 
 ## Fuctions:
 

@@ -4,12 +4,12 @@
 
 ## Parameters:
 
-* origins name - default *'origins'*
-* destinations name - default *'destinations'*
-* selectivity name - default *'selectivity'*
-* convolution start name - default *'conv_a'*
-* convolution size name - default *'conv_b'*
-* convolution intensity name - default *'conv_alpha'* 
+* `origins name` - default *'origins'*
+* `destinations name` - default *'destinations'*
+* `selectivity name` - default *'selectivity'*
+* `convolution start name` - default *'conv_a'*
+* `convolution size name` - default *'conv_b'*
+* `convolution intensity name` - default *'conv_alpha'* 
 
 ## Functions:
 
