@@ -157,7 +157,7 @@ normalization of motion exchange. All the "objects" left in te network are set t
 *normaliztion.sql* creates *temp_motion_exchange_fraction* table which contains sum of motion exchange fractions from *motion_exchange_fraction* table. Then results of motion exchange from *motion_exchange* and *motion_exchange_fraction* are divided by that sum and the respective tables are updated replacing their previous contents with normalized data.
 
 
-``sql
+```sql
 DROP TABLE IF EXISTS temp_motion_exchange_fraction_total;
 CREATE TABLE temp_motion_exchange_fraction_total (
     od_start_id INTEGER,
