@@ -1,6 +1,6 @@
 [[Back|Code]]
 
-# InterveningOpportunity
+# InterveningOpportunities
 
 ## Parameters:
 
