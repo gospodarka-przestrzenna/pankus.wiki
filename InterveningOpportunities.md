@@ -28,8 +28,15 @@ def __init__(self,**kwargs)
 ### 3. create_escape_fraction_selectivity
 
 ```python
-create_escape_fraction_selectivity(efs):
+create_escape_fraction_selectivity(efs)
 ```
+
+use case:
+```python
+create_escape_fraction_selectivity(15)
+```
+results in creating selectivity parameter expressed as  natural logarithm of 15 divided by total number of destiantions
+
 creating selectivity, a parameter describing probability of object choosing a point as a destination,
 taking into consideration other point placed between the object and considered point.
 Sum of all destinations from table *model_parameters* is selected, then used to calculate selectivity value which is later updated in the *model_parameters* table.
