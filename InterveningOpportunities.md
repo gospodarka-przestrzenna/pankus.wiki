@@ -35,7 +35,7 @@ use case:
 ```python
 create_escape_fraction_selectivity(15)
 ```
-results in creating selectivity parameter expressed as  natural logarithm of 15 divided by total number of destiantions
+results in creating selectivity parameter expressed as  natural logarithm of 15 divided by total number of destinations
 
 creating selectivity, a parameter describing probability of object choosing a point as a destination,
 taking into consideration other point placed between the object and considered point.
