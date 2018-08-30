@@ -1,6 +1,6 @@
-[[Back|Code]]
+[[Back|Home]]
 
-# InterveningOpportunities
+# InterveningOpportunity
 
 ## Parameters:
 
@@ -42,6 +42,8 @@ taking into consideration other point placed between the object and considered p
 Sum of all destinations from table *model_parameters* is selected, then used to calculate selectivity value which is later updated in the *model_parameters* table.
 
 Before being written in the table value of selectivity is multiplied by 1 000 000 to include its fractional part with high accuracy.When selectivity value is used in calculations it is divided by the same number.
+
+*create_escape_fraction_selectivity* returns the value of selectivity
 
 ```python
 self.do('intopp/update_od_selectivity',{'selectivity':selectivity*1000000})
@@ -124,6 +126,16 @@ WHERE
     p2.od_id NOT NULL;
 ```
 
+### 6. get_max_distance
+
+*get_max_distance* finds maximum distance in all distances and returns it using sql script *distance_maximum*:
+
+```sql
+SELECT
+    max(weight)
+FROM
+    distance
+```
 ### 6. ring_total
 
 *ring_total* creates table *ring_total* containing data on number of destinations located in specified ring and sum of all the destinations from rings prior to the described ring.
