@@ -44,7 +44,7 @@ Route Class creates connections and distances betweeen points using network geom
 MST Class is responsible for creating minimum spanning tree based on the analysed network
 
 ### [[InterveningOpportunities overview|InterveningOpportunities]]
-#### [[InterveningOpportunities use cases|]]
+#### [[InterveningOpportunities use cases|IO_UC]]
 
 InterveningOpportunities Class is responsible for preparing network environment for running motion exchange and for the motion exchange process itself.
 
