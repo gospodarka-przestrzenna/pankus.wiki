@@ -6,10 +6,6 @@
 
 ### 1. solve_for_origins
 
-```python
-	def solve_for_origins(self):
-```
-
 Let A*O=D where:
 
 D - destination satisfied vector 
