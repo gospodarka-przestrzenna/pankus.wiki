@@ -1,3 +1,5 @@
+# New documentation on [Read The Docs](https://pankus.readthedocs.io/en/latest/)
+
 **Welcome Page**
 
 Welcome to the pankus wiki!
